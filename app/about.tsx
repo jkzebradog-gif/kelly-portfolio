@@ -14,7 +14,7 @@ const skillGroups: {label:string; skills:string[]; scopes?:{title:string;descrip
  { label: '商業攝影', skills: ['商品攝影與打燈', '活動攝影與紀錄', '產品圖庫建置', 'Photoshop 合成與後製'], scopes: [{title: '常用工具', description: 'Lightroom、Photoshop'}] },
  { label: '影像剪輯', skills: ['影像剪輯'], scopes: [{title: '常用工具', description: 'Premiere'}] },
  { label: 'AI 影像製作', skills: ['生成式 AI 影像製作', '商品使用情境圖', '應用影像合成技術，降低 AI 感', 'AI 實作教學與團隊導入'], scopes: [{title: '常用工具', description: 'ComfyUI、生成式 AI 助理、Photoshop'}] },
- { label: '跨部門溝通協調', skills: ['專案排程與跨部門協作', '客戶訪談與需求釐清'], scopes: [{title: '外包廠商評估與管理', description: '外部製作廠商協作', link: {label: '官網建置（架構與內容上架）', href: 'https://www.roburn-torch.com/zh-TW/index'}}] },
+ { label: '跨部門溝通協調', skills: ['專案排程與跨部門協作', '客戶訪談與需求釐清', '外部製作廠商協作'], scopes: [{title: '外包廠商評估與管理', description: '', link: {label: '官網建置（架構與內容上架）', href: 'https://www.roburn-torch.com/zh-TW/index'}}] },
  { label: '提案與預算掌控', skills: ['視覺方向與提案', '報價與預算評估', '專案成本與製作評估'] },
 ];
 const experience=[["2026.03 — 現在", "VIVISPA／海欣國際有限公司", "資深平面設計師", "負責品牌各式平面視覺、門市招牌、活動宣傳物、療程與新品行銷素材，以及特殊陳列設計。除傳統平面設計外，具生成式 AI 影像應用專長，導入 AI 生成圖像與設計整合流程，應用於活動主視覺、療程情境圖、商品宣傳與各式行銷素材，並協助同事理解及使用相關工具，提升團隊整體視覺產出效率與素材彈性。"], ["2024.07 — 2025.12", "勞朋企業有限公司", "平面／品牌設計師｜噴火槍製造商（成立 40 年）", "服務於具有 40 年歷史的噴火槍製造商。入職一年內從零建立企業視覺識別、產品影像與圖庫制度、更新官網資訊架構與版型、以及可持續更新的產品總目錄，成功把原本沒有設計職能的工廠型組織，升級為有品牌資產與一致溝通語言的 B2B 公司。"], ["2014.09 — 2024.06", "斑馬與狗工作室", "個人工作室｜獨立平面／視覺設計師", "承接品牌、活動與平面設計專案，獨立負責從客戶洽談、需求釐清、報價與時程規劃，到視覺提案、設計執行、攝影、印前製作及最終交付。除設計本身外，也直接處理客戶溝通、預算、廠商與製作端協調，累積完整的專案執行與商業實務經驗。"], ["2011.08 — 2014.08", "狗屋／果樹出版社", "美術編輯", "擔任出版社美術編輯，負責書籍封面與內頁編排，並將書籍主題延伸至宣傳、商品贈品和網站社群。與編輯、行銷及印刷廠協作，讓設計從出版製作銜接到對外推廣。"]];
@@ -56,7 +56,7 @@ function AboutSkills(){
      onClick={()=>setActive(current=>current===i?null:i)}>
      {label}<span aria-hidden="true">{active===i?'−':'+'}</span>
     </button>
-   <div className="about-skill-panel" role="region" key={label} id={`about-skill-panel-${i}`} aria-labelledby={`about-skill-button-${i}`} hidden={active!==i} tabIndex={0}>{scopes?.map(({title,description,link})=><p className="about-skill-scope" key={title}><strong>{title}</strong><span>{link&&<><a className="about-skill-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>、</>}{description}</span></p>)}<ul>{skills.map(skill=>{
+   <div className="about-skill-panel" role="region" key={label} id={`about-skill-panel-${i}`} aria-labelledby={`about-skill-button-${i}`} hidden={active!==i} tabIndex={0}>{scopes?.map(({title,description,link})=><p className="about-skill-scope" key={title}><strong>{title}</strong><span>{link&&<><a className="about-skill-link" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>{description&&'、'}</>}{description}</span></p>)}<ul>{skills.map(skill=>{
    const href=skillLinks[skill];
    return <li key={skill}>{href?<a className="about-skill-link" href={href} aria-haspopup={href==='#/design'?undefined:'dialog'} onClick={event=>{
     if(href==='#/design')return;
