@@ -16,7 +16,7 @@ function App(){const[page,setPage]=useState(route());useEffect(()=>{const change
  if(page.startsWith('projects/'))return <ProjectDetail key={page} id={page.slice(9)}/>;
  if(page.startsWith('design/'))return <Portfolio key={page} page="design"/>;
  if(page==='projects')return <><Header page="projects"/><main className="projects-page"><MushroomIntro/><ProjectSection/></main><OtherChapters current="projects"/><Footer/></>;
- if(['','design','about','photography','film'].includes(page))return <Portfolio key={page} page={page||'about'}/>;
+ if(['','design','about','film'].includes(page))return <Portfolio key={page} page={page||'about'}/>;
  return <><Header page=""/><main className="about-page"><h1>找不到這個頁面</h1><a href="#/design">返回作品集</a></main><Footer/></>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

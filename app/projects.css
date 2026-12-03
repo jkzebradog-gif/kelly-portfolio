@@ -57,3 +57,14 @@
 .photo-album-heading>div:last-child .text-link{display:inline-block;margin-top:10px;font-size:13px}
 .photo-track{background:#fff}
 @media(max-width:760px){.photo-album-heading{flex-direction:column;align-items:flex-start;gap:18px}}
+
+/* Unified skills accordion above the biography. */
+.about-skills{margin-bottom:28px}
+.about-skill-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.about-skill-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+.about-skill-item{min-width:0}
+.about-skill-item>button{width:100%}
+.about-skill-item .about-skill-panel{min-height:0;padding:12px 8px 6px}
+.about-skill-item .about-skill-panel ul{grid-template-columns:1fr}
+.about-skill-buttons button{min-height:42px;padding:9px 13px;font-size:14px;font-weight:500}
+@media(max-width:700px){.about-skill-buttons{grid-template-columns:1fr;gap:10px}.about-skill-buttons button{font-size:13px}.about-skill-panel ul{grid-template-columns:1fr}}
